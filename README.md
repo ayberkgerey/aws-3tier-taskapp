@@ -48,7 +48,7 @@ The app is still running on your machine. These fields stay empty until you crea
 | --- | --- |
 | `AWS_REGION` | Region, default `eu-central-1` |
 | `EC2_INSTANCE_ID` | Instance ID, for example `i-0123456789abcdef0` |
-| `EC2_INSTANCE_TYPE` | Instance type, for example `t3.micro` |
+| `EC2_INSTANCE_TYPE` | Instance type, `t2.nano` |
 | `EC2_AVAILABILITY_ZONE` | Availability zone, for example `eu-central-1a` |
 | `EC2_PUBLIC_IP` | Public IPv4 address |
 | `EC2_PRIVATE_IP` | Private IPv4 address |
@@ -75,11 +75,11 @@ terraform plan
 terraform apply
 ```
 
-`terraform plan` should show adds only, region `eu-central-1`, instance type `t3.micro`, encrypted `gp3` root volume, ingress on port 80, and no port 22 or 5432. After apply, `terraform output` prints the values for the AWS runtime panel. `http://<public-ip>` will not serve the app yet.
+`terraform plan` should show adds only, region `eu-central-1`, instance type `t2.nano`, encrypted `gp3` root volume, ingress on port 80, and no port 22 or 5432. After apply, `terraform output` prints the values for the AWS runtime panel. `http://<public-ip>` will not serve the app yet.
 
 `terraform destroy` deletes the instance and its disk. Run it yourself when you want to stop the EC2 and EBS charges. Do not run it while you still need the machine.
 
-Set `github_repository` to `owner/name` in `terraform.tfvars` before the deploy role can exist. After apply, `terraform output github_deploy_role_arn` is the value for GitHub.
+`terraform.tfvars` sets `github_repository` to `ayberkgerey/aws-3tier-taskapp`. After apply, `terraform output github_deploy_role_arn` is the value for GitHub.
 
 ## Docker
 

@@ -16,9 +16,9 @@ variable "project_name" {
 }
 
 variable "instance_type" {
-  description = "EC2 instance type. t3.micro is the small, low-cost default."
+  description = "EC2 instance type. t2.nano is the smallest type in eu-central-1."
   type        = string
-  default     = "t3.micro"
+  default     = "t2.nano"
 }
 
 variable "availability_zone" {
