@@ -1,0 +1,13 @@
+aws_region         = "eu-central-1"
+project_name       = "task-it-up"
+instance_type      = "t3.micro"
+availability_zone  = "eu-central-1a"
+vpc_cidr           = "10.0.0.0/16"
+public_subnet_cidr = "10.0.1.0/24"
+allowed_http_cidr  = "0.0.0.0/0"
+enable_ssh         = false
+allowed_ssh_cidr   = "127.0.0.1/32"
+root_volume_size   = 30
+
+# owner/name of the GitHub repository. Empty skips the OIDC deploy role.
+github_repository = ""

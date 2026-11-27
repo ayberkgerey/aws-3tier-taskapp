@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task It Up</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">Task list</p>
+        <h1>Task It Up</h1>
+        <p class="subtitle">Add a task, mark it complete, or delete it.</p>
+      </header>
+
+      <section class="stats" aria-label="Task counts">
+        <article class="stat">
+          <strong id="stat-total">0</strong>
+          <span>Total</span>
+        </article>
+        <article class="stat">
+          <strong id="stat-completed">0</strong>
+          <span>Completed</span>
+        </article>
+        <article class="stat">
+          <strong id="stat-pending">0</strong>
+          <span>Pending</span>
+        </article>
+      </section>
+
+      <form id="task-form">
+        <label for="title">New task</label>
+        <div class="form-row">
+          <input id="title" name="title" type="text" maxlength="200" placeholder="What needs doing?" autocomplete="off" required>
+          <button type="submit">Add</button>
+        </div>
+      </form>
+
+      <p id="message" class="message" role="status"></p>
+      <ul id="task-list" class="task-list"></ul>
+
+      <section class="runtime" aria-labelledby="runtime-heading">
+        <h2 id="runtime-heading">AWS runtime</h2>
+        <p class="hint">Health check and EC2 details. Values stay empty until you set them on the instance.</p>
+        <dl id="runtime-list"></dl>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

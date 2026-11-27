@@ -1,0 +1,16 @@
+node_modules/
+.env
+.DS_Store
+*.log
+npm-debug.log*
+
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+terraform.tfvars
+ghcr-token
+ghcr-user
+images.env

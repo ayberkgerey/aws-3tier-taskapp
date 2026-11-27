@@ -1,0 +1,85 @@
+name: task-it-up
+
+services:
+  frontend:
+    image: ${FRONTEND_IMAGE:?Set FRONTEND_IMAGE}
+    container_name: taskitup-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - taskitup
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  backend:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE}
+    container_name: taskitup-backend
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-taskitup}
+      PGUSER: ${POSTGRES_USER:-taskitup}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PORT: "3000"
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      EC2_INSTANCE_ID: ${EC2_INSTANCE_ID:-}
+      EC2_INSTANCE_TYPE: ${EC2_INSTANCE_TYPE:-}
+      EC2_AVAILABILITY_ZONE: ${EC2_AVAILABILITY_ZONE:-}
+      EC2_PUBLIC_IP: ${EC2_PUBLIC_IP:-}
+      EC2_PRIVATE_IP: ${EC2_PRIVATE_IP:-}
+      APP_URL: ${APP_URL:-}
+      VPC_ID: ${VPC_ID:-}
+      SUBNET_ID: ${SUBNET_ID:-}
+      SECURITY_GROUP_ID: ${SECURITY_GROUP_ID:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - taskitup
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  db:
+    image: postgres:16-alpine
+    container_name: taskitup-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-taskitup}
+      POSTGRES_USER: ${POSTGRES_USER:-taskitup}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - taskitup
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  taskitup:
+    name: taskitup
+
+volumes:
+  pgdata:
