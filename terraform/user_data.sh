@@ -11,7 +11,7 @@ fi
 swapon -a
 
 # Amazon Linux 2023 ships curl-minimal. Installing the full curl package conflicts with it and stops this script.
-dnf install -y docker
+dnf install -y --setopt=install_weak_deps=False docker
 systemctl enable --now docker
 
 mkdir -p /usr/local/lib/docker/cli-plugins /opt/task-it-up
